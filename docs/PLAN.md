@@ -10,8 +10,8 @@ library asyncio, dataclasses, SQLite and unittest to keep the experiment offline
 | M1: local vertical slice (complete) | Python 3.11 | delivery failure, competing experiments, local patch, successful recovery, scoped memory retrieval; deterministic offline tests |
 | M2: general runtime hardening (complete) | M1 | durable in-flight recovery, external tool idempotency contracts, property-based scheduling tests, per-key versions and cancellation |
 | M3: causal research (complete) | M1 | distributions over exogenous variables, abduction with ambiguous evidence, confounding benchmarks, calibrated uncertainty |
-| M4: comparative evaluation | M2/M3 | seven implemented baselines, four environments, held-out partitions, repeated-seed uncertainty and ablations |
-| M5: bounded policy evolution | M4 | independent evaluators and authenticated approval service; monitoring and regression-triggered rollback |
+| M4: comparative evaluation (complete) | M2/M3 | seven implemented baselines, four environments, held-out partitions, repeated-seed uncertainty and ablations |
+| M5: bounded policy evolution (complete) | M4 | independent evaluators and authenticated approval service; monitoring and regression-triggered rollback |
 | M6: service and observability | M2 | API, graph visualization, OpenTelemetry export, persistent memory lifecycle |
 | M7: distributed backends | validated M4 local semantics | leases, stale-worker rejection, isolation, backpressure and Ray adapter |
 
@@ -29,3 +29,10 @@ not a completed production platform.
 M2 and M3 acceptance evidence and commands: [M2-M3.md](M2-M3.md).
 These milestones use standard-library exhaustive and seeded generative property
 checks; no optional property-testing package or API is required.
+
+M4/M5 local acceptance and trust boundaries: [M4-M5.md](M4-M5.md).
+Seven baselines are explicit deterministic offline reference control flows.
+B/D use infrastructure simulations and C executes generated Python fixtures.
+M5 provides an independent signed evaluator, loopback authenticated approval
+service, durable policy registry, monitoring and automatic rollback. Remote
+identity provisioning and TLS remain deployment-owner responsibilities.

@@ -1,3 +1,10 @@
 __pycache__
 results
 .git
+
+**/__pycache__
+**/*.pyc
+.governance
+**/*.key
+**/*.token
+**/*.sqlite*

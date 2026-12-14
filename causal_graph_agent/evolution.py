@@ -1,3 +1,8 @@
+"""M1 in-memory proposal simulator (no deployment authority).
+
+Use promotion.Authority and approval_service for authenticated M5 deployments.
+The boolean approval API below is retained only for original offline examples.
+"""
 from dataclasses import dataclass
 import copy
 

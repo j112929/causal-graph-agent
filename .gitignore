@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.egg-info/
 .venv/
+
+.governance/
+*.key
+*.token
+*.sqlite*
