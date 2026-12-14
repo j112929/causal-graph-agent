@@ -1,5 +1,12 @@
 # Local semantics
 
+M2/M3 extend these original M1 semantics with [transactional durability](adr/0002-durable-local-runtime.md)
+and [finite distribution inference](adr/0003-finite-causal-inference.md).
+The point-mass SCM described below remains the compatible M1 API; use FiniteSCM
+for weighted joint P(U), posterior abduction and predictive distributions.
+Checkpoint schema 2 is required; M1 demo checkpoints can be regenerated with the
+current demo command. Older checkpoint images are rejected rather than guessed.
+
 A graph G=(N,E,v) must be acyclic. A task is runnable when all predecessors
 succeeded. Failure blocks transitive dependants. Successful results are reused
 only when declared read values match their recorded fingerprint and the task is

@@ -1,6 +1,6 @@
 # ADR 0001: controlled local runtime before distributed execution
 
-Accepted. Task DAG and causal equations are separate objects. Explicit read/write
+Accepted for M1; extended by ADR 0002 and ADR 0003 for M2/M3. Task DAG and causal equations are separate objects. Explicit read/write
 sets connect actions to state. Tasks run concurrently only when their state access
 sets do not conflict. Each worker gets a private snapshot; only declared writes
 commit. A graph version fence rejects late results. Retries remain runtime

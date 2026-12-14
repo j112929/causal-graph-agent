@@ -8,6 +8,14 @@ def trace_replay(events):
         kind = event['type']
         if kind in {'run_started','checkpoint_restored','intervention_applied'}:
             state = copy.deepcopy(event['state'])
+        elif kind == 'state_updated':
+            state.update(copy.deepcopy(event['changes']))
+            for key in event.get('invalidated', []):
+                statuses[key] = 'INVALIDATED'
+        elif kind == 'tasks_cancelled':
+            for key in event['task_ids']:
+                if statuses.get(key) != 'SUCCEEDED':
+                    statuses[key] = 'CANCELLED'
         elif kind == 'graph_patch':
             for key in event['invalidated']:
                 statuses[key] = 'INVALIDATED'

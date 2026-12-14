@@ -46,12 +46,12 @@ async def demonstrate(seed=0, full_rerun=False, output=None):
     # from the branches used to generate evidence.
     env.restore(initial)
     observed = await env.execute(selected.intervention)
-    runtime.state.update(selected.intervention)
+    runtime.update_state(selected.intervention)
     affected = runtime.invalid() | {'build'}
     if full_rerun:
         affected = set(runtime.graph.tasks)
-    patch = runtime.graph.patch(runtime.graph.version,
-        [('INVALIDATE_NODE', key, None) for key in sorted(affected)], runtime.log)
+    patch = runtime.patch(runtime.graph.version,
+        [('INVALIDATE_NODE', key, None) for key in sorted(affected)])
     runtime.emit('intervention_applied', intervention=selected.intervention, state=runtime.state)
     final = await runtime.run()
     if not final:

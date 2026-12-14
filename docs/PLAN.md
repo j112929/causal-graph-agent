@@ -7,9 +7,9 @@ library asyncio, dataclasses, SQLite and unittest to keep the experiment offline
 
 | Milestone | Dependencies | Acceptance |
 |---|---|---|
-| M1: local vertical slice (this implementation) | Python 3.11 | delivery failure, competing experiments, local patch, successful recovery, scoped memory retrieval; deterministic offline tests |
-| M2: general runtime hardening | M1 | durable in-flight recovery, external tool idempotency contracts, property-based scheduling tests, per-key versions and cancellation |
-| M3: causal research | M1 | distributions over exogenous variables, abduction with ambiguous evidence, confounding benchmarks, calibrated uncertainty |
+| M1: local vertical slice (complete) | Python 3.11 | delivery failure, competing experiments, local patch, successful recovery, scoped memory retrieval; deterministic offline tests |
+| M2: general runtime hardening (complete) | M1 | durable in-flight recovery, external tool idempotency contracts, property-based scheduling tests, per-key versions and cancellation |
+| M3: causal research (complete) | M1 | distributions over exogenous variables, abduction with ambiguous evidence, confounding benchmarks, calibrated uncertainty |
 | M4: comparative evaluation | M2/M3 | seven implemented baselines, four environments, held-out partitions, repeated-seed uncertainty and ablations |
 | M5: bounded policy evolution | M4 | independent evaluators and authenticated approval service; monitoring and regression-triggered rollback |
 | M6: service and observability | M2 | API, graph visualization, OpenTelemetry export, persistent memory lifecycle |
@@ -25,3 +25,7 @@ Acceptance is measured by executed tests and generated benchmark reports. The to
 benchmark compares full rerun and incremental rerun; it does not claim comparisons
 to ReAct or measured LLM/token performance. Full requested architecture is a roadmap,
 not a completed production platform.
+
+M2 and M3 acceptance evidence and commands: [M2-M3.md](M2-M3.md).
+These milestones use standard-library exhaustive and seeded generative property
+checks; no optional property-testing package or API is required.

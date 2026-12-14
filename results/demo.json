@@ -179,7 +179,7 @@
   "trace": [
     {
       "graph_version": 1,
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state": {
         "cache": false,
         "compiler": 1,
@@ -190,7 +190,8 @@
       "type": "run_started"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:load:0",
+      "action_id": "da433948-d524-4f7f-82da-a0decfa3bb5e",
+      "attempt": 1,
       "graph_version": 1,
       "inputs": {
         "cache": false,
@@ -198,7 +199,7 @@
         "dependency": 2,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 0,
       "task_id": "load",
       "type": "task_started"
@@ -209,14 +210,15 @@
       "outputs": {
         "loaded": true
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 1,
       "status": "SUCCEEDED",
       "task_id": "load",
       "type": "task_finished"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:install:0",
+      "action_id": "2440b616-73d3-4888-90f3-f97a317ebee9",
+      "attempt": 1,
       "graph_version": 1,
       "inputs": {
         "cache": false,
@@ -225,7 +227,7 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 1,
       "task_id": "install",
       "type": "task_started"
@@ -236,14 +238,15 @@
       "outputs": {
         "installed": 2
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 2,
       "status": "SUCCEEDED",
       "task_id": "install",
       "type": "task_finished"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:build:0",
+      "action_id": "41a6d28f-7bfc-435f-a0cc-facf5bd58d44",
+      "attempt": 1,
       "graph_version": 1,
       "inputs": {
         "cache": false,
@@ -253,7 +256,7 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 2,
       "task_id": "build",
       "type": "task_started"
@@ -261,16 +264,16 @@
     {
       "error": "dependency compatibility failure",
       "graph_version": 1,
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 2,
       "task_id": "build",
       "type": "attempt_failed"
     },
     {
-      "error": "attempts exhausted",
+      "error": "dependency compatibility failure",
       "graph_version": 1,
       "outputs": null,
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 2,
       "status": "FAILED",
       "task_id": "build",
@@ -278,7 +281,7 @@
     },
     {
       "graph_version": 1,
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state_version": 2,
       "statuses": {
         "build": "FAILED",
@@ -288,6 +291,21 @@
         "test": "BLOCKED"
       },
       "type": "run_finished"
+    },
+    {
+      "changes": {
+        "dependency": 1
+      },
+      "graph_version": 1,
+      "invalidated": [
+        "build",
+        "evaluate",
+        "install",
+        "test"
+      ],
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 3,
+      "type": "state_updated"
     },
     {
       "graph_version": 2,
@@ -300,21 +318,27 @@
       "operations": [
         {
           "operation": "INVALIDATE_NODE",
-          "task_id": "build"
+          "task_id": "build",
+          "value": null
         },
         {
           "operation": "INVALIDATE_NODE",
-          "task_id": "evaluate"
+          "task_id": "evaluate",
+          "value": null
         },
         {
           "operation": "INVALIDATE_NODE",
-          "task_id": "install"
+          "task_id": "install",
+          "value": null
         },
         {
           "operation": "INVALIDATE_NODE",
-          "task_id": "test"
+          "task_id": "test",
+          "value": null
         }
       ],
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 3,
       "type": "graph_patch"
     },
     {
@@ -322,7 +346,7 @@
       "intervention": {
         "dependency": 1
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
       "state": {
         "cache": false,
         "compiler": 1,
@@ -331,11 +355,12 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "state_version": 2,
+      "state_version": 3,
       "type": "intervention_applied"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:install:0",
+      "action_id": "8bb61bd1-de55-4d1c-97e0-8a299d65a983",
+      "attempt": 1,
       "graph_version": 2,
       "inputs": {
         "cache": false,
@@ -345,8 +370,8 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 2,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 3,
       "task_id": "install",
       "type": "task_started"
     },
@@ -356,14 +381,15 @@
       "outputs": {
         "installed": 1
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 3,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 4,
       "status": "SUCCEEDED",
       "task_id": "install",
       "type": "task_finished"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:build:0",
+      "action_id": "9cb857fe-e2fc-4e19-bba7-11b2b3168a4d",
+      "attempt": 1,
       "graph_version": 2,
       "inputs": {
         "cache": false,
@@ -373,8 +399,8 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 3,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 4,
       "task_id": "build",
       "type": "task_started"
     },
@@ -384,14 +410,15 @@
       "outputs": {
         "built": true
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 4,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 5,
       "status": "SUCCEEDED",
       "task_id": "build",
       "type": "task_finished"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:test:0",
+      "action_id": "9288fac1-2ef1-45c2-be46-0756890f00da",
+      "attempt": 1,
       "graph_version": 2,
       "inputs": {
         "built": true,
@@ -402,8 +429,8 @@
         "loaded": true,
         "noise": 0.8444218515250481
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 4,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 5,
       "task_id": "test",
       "type": "task_started"
     },
@@ -413,14 +440,15 @@
       "outputs": {
         "tested": true
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 5,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 6,
       "status": "SUCCEEDED",
       "task_id": "test",
       "type": "task_finished"
     },
     {
-      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:evaluate:0",
+      "action_id": "98342d36-f907-492b-9be3-79b79af5a59f",
+      "attempt": 1,
       "graph_version": 2,
       "inputs": {
         "built": true,
@@ -432,8 +460,8 @@
         "noise": 0.8444218515250481,
         "tested": true
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 5,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 6,
       "task_id": "evaluate",
       "type": "task_started"
     },
@@ -443,16 +471,16 @@
       "outputs": {
         "success": true
       },
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 6,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 7,
       "status": "SUCCEEDED",
       "task_id": "evaluate",
       "type": "task_finished"
     },
     {
       "graph_version": 2,
-      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
-      "state_version": 6,
+      "run_id": "6490eeb0-838f-42ae-bd96-f30d53b32f9c",
+      "state_version": 7,
       "statuses": {
         "build": "SUCCEEDED",
         "evaluate": "SUCCEEDED",

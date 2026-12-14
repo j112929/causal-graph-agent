@@ -1,0 +1,181 @@
+{
+  "model_version": "finite-v1",
+  "assumptions": [
+    "Known synthetic mechanisms and joint P(U); severity is an unobserved common cause.",
+    "No causal identification from observational data alone; interventions replace treatment equation."
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "samples_per_arm_per_seed": 500,
+  "confounding_ablations": [
+    {
+      "case": "confounded_positive",
+      "observational_association": -0.3000000000000002,
+      "interventional_effect": 0.09999999999998899,
+      "analytic_ground_truth": 0.1,
+      "naive_observational_absolute_error": 0.40000000000000024,
+      "scm_absolute_error": 1.1018963519404679e-14
+    },
+    {
+      "case": "confounded_null",
+      "observational_association": -0.4000000000000003,
+      "interventional_effect": 0.0,
+      "analytic_ground_truth": 0.0,
+      "naive_observational_absolute_error": 0.4000000000000003,
+      "scm_absolute_error": 0.0
+    },
+    {
+      "case": "randomized_positive",
+      "observational_association": 0.10000000000000009,
+      "interventional_effect": 0.09999999999998899,
+      "analytic_ground_truth": 0.1,
+      "naive_observational_absolute_error": 8.326672684688674e-17,
+      "scm_absolute_error": 1.1018963519404679e-14
+    }
+  ],
+  "observational_association": -0.3000000000000002,
+  "ground_truth_interventional_effect": 0.09999999999998899,
+  "empirical_effect_mean": 0.10200000000000001,
+  "approx_95pct_mean_interval": [
+    0.08749070366971577,
+    0.11650929633028424
+  ],
+  "effect_rmse": 0.03232955304361696,
+  "calibration": {
+    "n": 20000,
+    "brier_score": 0.23750000000000002,
+    "expected_calibration_error": 0.0010000000000054965,
+    "bins": [
+      {
+        "n": 10000,
+        "predicted": 0.5499999999999948,
+        "observed": 0.5485,
+        "observed_95pct_wilson": [
+          0.538729443639185,
+          0.5582333071504717
+        ]
+      },
+      {
+        "n": 10000,
+        "predicted": 0.6499999999999838,
+        "observed": 0.6505,
+        "observed_95pct_wilson": [
+          0.6410983053868878,
+          0.6597861068573044
+        ]
+      }
+    ]
+  },
+  "binomial_interval_coverage": {
+    "nominal": 0.95,
+    "observed": 0.925,
+    "trials": 40,
+    "coverage_95pct_wilson": [
+      0.8013546984090248,
+      0.9741644432281419
+    ]
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "empirical_effect": 0.126
+    },
+    {
+      "seed": 1,
+      "empirical_effect": 0.08200000000000007
+    },
+    {
+      "seed": 2,
+      "empirical_effect": 0.09599999999999997
+    },
+    {
+      "seed": 3,
+      "empirical_effect": 0.09199999999999997
+    },
+    {
+      "seed": 4,
+      "empirical_effect": 0.10199999999999998
+    },
+    {
+      "seed": 5,
+      "empirical_effect": 0.10599999999999998
+    },
+    {
+      "seed": 6,
+      "empirical_effect": 0.10200000000000009
+    },
+    {
+      "seed": 7,
+      "empirical_effect": 0.08999999999999997
+    },
+    {
+      "seed": 8,
+      "empirical_effect": 0.1519999999999999
+    },
+    {
+      "seed": 9,
+      "empirical_effect": 0.09999999999999998
+    },
+    {
+      "seed": 10,
+      "empirical_effect": 0.07200000000000006
+    },
+    {
+      "seed": 11,
+      "empirical_effect": 0.02200000000000002
+    },
+    {
+      "seed": 12,
+      "empirical_effect": 0.138
+    },
+    {
+      "seed": 13,
+      "empirical_effect": 0.10799999999999998
+    },
+    {
+      "seed": 14,
+      "empirical_effect": 0.07000000000000006
+    },
+    {
+      "seed": 15,
+      "empirical_effect": 0.09999999999999998
+    },
+    {
+      "seed": 16,
+      "empirical_effect": 0.08800000000000008
+    },
+    {
+      "seed": 17,
+      "empirical_effect": 0.15599999999999992
+    },
+    {
+      "seed": 18,
+      "empirical_effect": 0.07599999999999996
+    },
+    {
+      "seed": 19,
+      "empirical_effect": 0.16200000000000003
+    }
+  ],
+  "limitations": "Exact finite known SCM. Sampling intervals measure Monte Carlo variation, not uncertainty about mechanisms or observational identification. Calibration is measured, not guaranteed for transferred models."
+}
