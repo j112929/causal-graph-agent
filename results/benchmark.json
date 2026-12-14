@@ -1,0 +1,158 @@
+{
+  "environment": "delivery-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "results": {
+    "full_rerun": {
+      "success_rate": 1.0,
+      "mean_task_invocations": 8,
+      "approx_95pct_mean_interval": [
+        8.0,
+        8.0
+      ],
+      "experiment_invocations": 80
+    },
+    "causal_incremental": {
+      "success_rate": 1.0,
+      "mean_task_invocations": 7,
+      "approx_95pct_mean_interval": [
+        7.0,
+        7.0
+      ],
+      "experiment_invocations": 80
+    }
+  },
+  "limitations": "Deterministic toy, seed noise is irrelevant to the fault. Zero between-seed variance does not imply real-world certainty. Both arms use the known repair; baseline measures full-rerun overhead only. Experiment calls are reported separately. No LLM tokens, latency claims, or held-out learning results.",
+  "runs": [
+    {
+      "seed": 0,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 0,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 1,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 1,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 2,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 2,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 3,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 3,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 4,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 4,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 5,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 5,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 6,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 6,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 7,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 7,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 8,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 8,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    },
+    {
+      "seed": 9,
+      "strategy": "full_rerun",
+      "final_success": true,
+      "task_invocations": 8
+    },
+    {
+      "seed": 9,
+      "strategy": "causal_incremental",
+      "final_success": true,
+      "task_invocations": 7
+    }
+  ]
+}

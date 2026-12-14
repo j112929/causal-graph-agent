@@ -1,0 +1,466 @@
+{
+  "seed": 0,
+  "strategy": "causal_incremental",
+  "initial_success": false,
+  "final_success": true,
+  "invalidated": [
+    "build",
+    "evaluate",
+    "install",
+    "test"
+  ],
+  "task_invocations": 7,
+  "execution_cost": 7,
+  "experiment_invocations": 80,
+  "reflection": {
+    "observation": "build failed",
+    "candidate_causes": [
+      {
+        "explanation": "dependency incompatibility",
+        "intervention": {
+          "dependency": 1
+        },
+        "status": "EXPERIMENTALLY_SUPPORTED"
+      },
+      {
+        "explanation": "stale cache",
+        "intervention": {
+          "cache": true
+        },
+        "status": "REJECTED"
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "intervention": {
+          "dependency": 1
+        },
+        "baseline": false,
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "environment_version": "delivery-v1",
+        "snapshot": {
+          "dependency": 2,
+          "compiler": 1,
+          "cache": false,
+          "noise": 0.8444218515250481
+        },
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "kind": "sandbox_intervention",
+        "model_version": "deterministic-v1",
+        "prompt_version": "none",
+        "reproducible": true
+      }
+    ],
+    "conflicting_evidence": [
+      {
+        "intervention": {
+          "cache": true
+        },
+        "baseline": false,
+        "outcomes": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "environment_version": "delivery-v1",
+        "snapshot": {
+          "dependency": 2,
+          "compiler": 1,
+          "cache": false,
+          "noise": 0.8444218515250481
+        },
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "kind": "sandbox_intervention",
+        "model_version": "deterministic-v1",
+        "prompt_version": "none",
+        "reproducible": true
+      }
+    ],
+    "proposed_interventions": [
+      {
+        "dependency": 1
+      }
+    ],
+    "confidence": 0.8388698745050667,
+    "verification_status": "EXPERIMENTALLY_SUPPORTED",
+    "applicability_conditions": {
+      "compiler": 1,
+      "environment_version": "delivery-v1"
+    }
+  },
+  "scm_estimate": {
+    "kind": "scm_counterfactual_estimate",
+    "value": true,
+    "assumptions": "Known exogenous context; deterministic mechanisms; no hidden confounding."
+  },
+  "memory_matches": 1,
+  "memory_context_rejected": true,
+  "environment_drift_rejected": true,
+  "trace": [
+    {
+      "graph_version": 1,
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 2,
+        "noise": 0.8444218515250481
+      },
+      "state_version": 0,
+      "type": "run_started"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:load:0",
+      "graph_version": 1,
+      "inputs": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 2,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 0,
+      "task_id": "load",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 1,
+      "outputs": {
+        "loaded": true
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 1,
+      "status": "SUCCEEDED",
+      "task_id": "load",
+      "type": "task_finished"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:install:0",
+      "graph_version": 1,
+      "inputs": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 2,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 1,
+      "task_id": "install",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 1,
+      "outputs": {
+        "installed": 2
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "status": "SUCCEEDED",
+      "task_id": "install",
+      "type": "task_finished"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:1:build:0",
+      "graph_version": 1,
+      "inputs": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 2,
+        "installed": 2,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "task_id": "build",
+      "type": "task_started"
+    },
+    {
+      "error": "dependency compatibility failure",
+      "graph_version": 1,
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "task_id": "build",
+      "type": "attempt_failed"
+    },
+    {
+      "error": "attempts exhausted",
+      "graph_version": 1,
+      "outputs": null,
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "status": "FAILED",
+      "task_id": "build",
+      "type": "task_finished"
+    },
+    {
+      "graph_version": 1,
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "statuses": {
+        "build": "FAILED",
+        "evaluate": "BLOCKED",
+        "install": "SUCCEEDED",
+        "load": "SUCCEEDED",
+        "test": "BLOCKED"
+      },
+      "type": "run_finished"
+    },
+    {
+      "graph_version": 2,
+      "invalidated": [
+        "build",
+        "evaluate",
+        "install",
+        "test"
+      ],
+      "operations": [
+        {
+          "operation": "INVALIDATE_NODE",
+          "task_id": "build"
+        },
+        {
+          "operation": "INVALIDATE_NODE",
+          "task_id": "evaluate"
+        },
+        {
+          "operation": "INVALIDATE_NODE",
+          "task_id": "install"
+        },
+        {
+          "operation": "INVALIDATE_NODE",
+          "task_id": "test"
+        }
+      ],
+      "type": "graph_patch"
+    },
+    {
+      "graph_version": 2,
+      "intervention": {
+        "dependency": 1
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 1,
+        "installed": 2,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "state_version": 2,
+      "type": "intervention_applied"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:install:0",
+      "graph_version": 2,
+      "inputs": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 1,
+        "installed": 2,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 2,
+      "task_id": "install",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 2,
+      "outputs": {
+        "installed": 1
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 3,
+      "status": "SUCCEEDED",
+      "task_id": "install",
+      "type": "task_finished"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:build:0",
+      "graph_version": 2,
+      "inputs": {
+        "cache": false,
+        "compiler": 1,
+        "dependency": 1,
+        "installed": 1,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 3,
+      "task_id": "build",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 2,
+      "outputs": {
+        "built": true
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 4,
+      "status": "SUCCEEDED",
+      "task_id": "build",
+      "type": "task_finished"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:test:0",
+      "graph_version": 2,
+      "inputs": {
+        "built": true,
+        "cache": false,
+        "compiler": 1,
+        "dependency": 1,
+        "installed": 1,
+        "loaded": true,
+        "noise": 0.8444218515250481
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 4,
+      "task_id": "test",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 2,
+      "outputs": {
+        "tested": true
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 5,
+      "status": "SUCCEEDED",
+      "task_id": "test",
+      "type": "task_finished"
+    },
+    {
+      "action_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c:2:evaluate:0",
+      "graph_version": 2,
+      "inputs": {
+        "built": true,
+        "cache": false,
+        "compiler": 1,
+        "dependency": 1,
+        "installed": 1,
+        "loaded": true,
+        "noise": 0.8444218515250481,
+        "tested": true
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 5,
+      "task_id": "evaluate",
+      "type": "task_started"
+    },
+    {
+      "error": null,
+      "graph_version": 2,
+      "outputs": {
+        "success": true
+      },
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 6,
+      "status": "SUCCEEDED",
+      "task_id": "evaluate",
+      "type": "task_finished"
+    },
+    {
+      "graph_version": 2,
+      "run_id": "df2c99ca-8d0e-486b-b60f-329f80ce757c",
+      "state_version": 6,
+      "statuses": {
+        "build": "SUCCEEDED",
+        "evaluate": "SUCCEEDED",
+        "install": "SUCCEEDED",
+        "load": "SUCCEEDED",
+        "test": "SUCCEEDED"
+      },
+      "type": "run_finished"
+    }
+  ]
+}

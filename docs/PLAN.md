@@ -1,0 +1,27 @@
+# Repository analysis and implementation plan
+
+Initial inspection: the workspace contained uploaded attachments and no source,
+package manifest, tests, or reusable runtime. Python 3.12 was available; pytest
+was absent. There are no architecture conflicts to migrate. Start with standard
+library asyncio, dataclasses, SQLite and unittest to keep the experiment offline.
+
+| Milestone | Dependencies | Acceptance |
+|---|---|---|
+| M1: local vertical slice (this implementation) | Python 3.11 | delivery failure, competing experiments, local patch, successful recovery, scoped memory retrieval; deterministic offline tests |
+| M2: general runtime hardening | M1 | durable in-flight recovery, external tool idempotency contracts, property-based scheduling tests, per-key versions and cancellation |
+| M3: causal research | M1 | distributions over exogenous variables, abduction with ambiguous evidence, confounding benchmarks, calibrated uncertainty |
+| M4: comparative evaluation | M2/M3 | seven implemented baselines, four environments, held-out partitions, repeated-seed uncertainty and ablations |
+| M5: bounded policy evolution | M4 | independent evaluators and authenticated approval service; monitoring and regression-triggered rollback |
+| M6: service and observability | M2 | API, graph visualization, OpenTelemetry export, persistent memory lifecycle |
+| M7: distributed backends | validated M4 local semantics | leases, stale-worker rejection, isolation, backpressure and Ray adapter |
+
+M1 includes a synchronous manually specified deterministic SCM, isolated in-memory
+sandbox branches, trace replay, async DAG execution, versioned atomic invalidation,
+SQLite event recording and checkpoint files, structured reflection, evidence-gated
+memory, and an explicit human-approval policy registry. No network tools, production
+infrastructure changes, LLM calls, model updates, or autonomous source modification.
+
+Acceptance is measured by executed tests and generated benchmark reports. The toy
+benchmark compares full rerun and incremental rerun; it does not claim comparisons
+to ReAct or measured LLM/token performance. Full requested architecture is a roadmap,
+not a completed production platform.
