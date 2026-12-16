@@ -2,7 +2,7 @@
 
 An offline Python 3.11+ research prototype of evidence-driven incremental recovery.
 No API key or paid model is required. Cryptography supplies Ed25519 signatures
-for independent evaluation receipts.
+for independent evaluation receipts; OpenTelemetry exports real execution spans.
 
 ```sh
 cd /workspace/causal-graph-agent
@@ -13,6 +13,7 @@ python -m causal_graph_agent.demo --benchmark --output results
 python -m causal_graph_agent.research
 python -m causal_graph_agent.evaluation.suite
 python -m causal_graph_agent.governance_demo
+python -m causal_graph_agent.service_demo
 ```
 
 The delivery workflow loads configuration, installs dependencies, builds, tests,
@@ -22,6 +23,9 @@ supported repair invalidates install and its descendants while preserving load.
 The result enters scoped causal memory and is rejected for a different compiler
 or environment version. Recorded trace replay executes no tools; execution replay
 is a separate isolated simulator operation.
+
+The authenticated API/dashboard and remote-worker guide is in [M6/M7 usage](docs/M6-M7.md).
+Install requirements-ray.txt to exercise the real Ray adapter.
 
 Implemented modules:
 
@@ -45,6 +49,11 @@ Implemented modules:
 - `promotion.py`, `approval_service.py`: durable policy registry, Ed25519 receipt
   verification, authenticated reviewer approval and automatic rollback.
 - `policy_runtime.py`: versioned deployed-policy execution and emergency stop.
+- `service.py`, `dashboard.html`, `telemetry.py`: authenticated API, graphs,
+  timeline, provenance/history views and OpenTelemetry JSONL/OTLP export.
+- `durable_memory.py`: transactional lifecycle, versioning, drift and rollback.
+- `distributed.py`, `worker.py`, `backends.py`: durable leases, remote process/Ray
+  workers, version fences, resource placement, cancellation and experiment quotas.
 - `demo.py`: first end-to-end workflow and repeated-seed recovery comparison.
 
 Read [the implementation plan](docs/PLAN.md), [formal local semantics](docs/SPEC.md),
@@ -95,11 +104,14 @@ The Docker image runs the offline tests during build. CI repeats tests on Python
 
 ## Scope and boundaries
 
-M1–M5 are implemented for the local research scope. The approval registry is
+M1–M7 are implemented for the documented research scope. The approval registry is
 durable; the original M1 Controller remains a separate memory-only simulator and
-cannot deploy policies to it. Distributed backends, LLM providers, the general
-agent API/UI, automated causal discovery and OpenTelemetry export remain M6/M7
-work. Experience memory remains process-local.
+cannot deploy policies to it. The new coordinator, API/UI,
+persistent memory and process/Ray adapters extend the trusted local runtime.
+Automated causal discovery, real LLM-provider benchmarking, HA coordination and
+hard OS sandbox isolation remain outside this research implementation. Distributed
+commits are fenced; execution is at-least-once and external effects still require
+provider idempotency.
 
 For durable runs, pass `EventLog("run.sqlite")` to Runtime and retain `run_id`.
 Resume with `Runtime.resume(graph, log, run_id)`. Graph definitions must match;

@@ -57,7 +57,9 @@ class Task:
 
 class EventLog:
     """One SQLite transaction persists an event and the resulting runtime image."""
-    def __init__(self, path=':memory:'):
+    def __init__(self, path=':memory:', observer=None):
+        self.observer=observer
+        self.observer_errors=[]
         self.db = sqlite3.connect(path)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.execute('PRAGMA synchronous=FULL')
@@ -71,6 +73,10 @@ class EventLog:
             if inserted and snapshot is not None:
                 self.db.execute('INSERT OR REPLACE INTO snapshots VALUES (?,?)',
                                 (snapshot['run_id'], json.dumps(snapshot, sort_keys=True)))
+
+        if self.observer:
+            try: self.observer.record(event)
+            except Exception as exc: self.observer_errors.append(str(exc))
 
     def replay(self, run_id=None):
         events = [json.loads(row[0]) for row in self.db.execute('SELECT body FROM events ORDER BY seq')]

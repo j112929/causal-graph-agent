@@ -1,0 +1,1390 @@
+{
+  "schema": 1,
+  "backends": [
+    {
+      "backend": "async",
+      "workers": [
+        {
+          "worker_id": "async-0",
+          "completed": 1
+        },
+        {
+          "worker_id": "async-1",
+          "completed": 2
+        }
+      ],
+      "state": {
+        "result": 5,
+        "x": 2,
+        "y": 3
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "namespace": "production",
+          "nodes": [
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            }
+          ],
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 0,
+          "time": 1797417094.0429292,
+          "type": "run_submitted"
+        },
+        {
+          "sequence": 2,
+          "action_id": "0b04ad35-a5a1-4253-8b8a-16faddad2908",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "1441d0e3-a55a-465d-8f59-0f20fba248e2",
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 0,
+          "task_id": "left",
+          "time": 1797417094.0532503,
+          "type": "task_started",
+          "worker_id": "async-0"
+        },
+        {
+          "sequence": 3,
+          "action_id": "295646f6-e597-447c-b409-4587a2f67b74",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "442f37d0-0b50-430f-8b78-8f31bbe2e983",
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 0,
+          "task_id": "right",
+          "time": 1797417094.0623636,
+          "type": "task_started",
+          "worker_id": "async-1"
+        },
+        {
+          "sequence": 4,
+          "action_id": "0b04ad35-a5a1-4253-8b8a-16faddad2908",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "1441d0e3-a55a-465d-8f59-0f20fba248e2",
+          "outputs": {
+            "x": 2
+          },
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 1,
+          "status": "SUCCEEDED",
+          "task_id": "left",
+          "time": 1797417094.20642,
+          "type": "task_finished",
+          "worker_id": "async-0"
+        },
+        {
+          "sequence": 5,
+          "action_id": "295646f6-e597-447c-b409-4587a2f67b74",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "442f37d0-0b50-430f-8b78-8f31bbe2e983",
+          "outputs": {
+            "y": 3
+          },
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 2,
+          "status": "SUCCEEDED",
+          "task_id": "right",
+          "time": 1797417094.2157574,
+          "type": "task_finished",
+          "worker_id": "async-1"
+        },
+        {
+          "sequence": 6,
+          "action_id": "8f5c300d-7a44-4afa-acbf-04af00a57ed5",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "024e2521-6f7a-45a4-a44a-0f91c046a8a8",
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 2,
+          "task_id": "sum",
+          "time": 1797417094.2196114,
+          "type": "task_started",
+          "worker_id": "async-1"
+        },
+        {
+          "sequence": 7,
+          "action_id": "8f5c300d-7a44-4afa-acbf-04af00a57ed5",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "024e2521-6f7a-45a4-a44a-0f91c046a8a8",
+          "outputs": {
+            "result": 5
+          },
+          "policy_version": 0,
+          "run_id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+          "state_version": 3,
+          "status": "SUCCEEDED",
+          "task_id": "sum",
+          "time": 1797417094.222624,
+          "type": "task_finished",
+          "worker_id": "async-1"
+        }
+      ],
+      "run": {
+        "id": "02e55338-227d-4d91-9b1e-2be56d15e8c0",
+        "key_versions": {
+          "result": 0,
+          "x": 0,
+          "y": 0
+        },
+        "metadata": {
+          "causal_graph": {
+            "edges": [
+              {
+                "source": "x",
+                "status": "ASSUMED",
+                "target": "result"
+              },
+              {
+                "source": "y",
+                "status": "ASSUMED",
+                "target": "result"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "x"
+              },
+              {
+                "id": "y"
+              },
+              {
+                "id": "result"
+              }
+            ]
+          },
+          "causal_variable_id": "result",
+          "policy_version": 0,
+          "title": "async backend"
+        },
+        "namespace": "production",
+        "state": {
+          "result": 5,
+          "x": 2,
+          "y": 3
+        },
+        "state_version": 3,
+        "tasks": {
+          "left": {
+            "action_id": "0b04ad35-a5a1-4253-8b8a-16faddad2908",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"x\":2}}",
+              "session": "0564a51e-703f-43e1-a368-7ea9dc7068d3",
+              "token": "1441d0e3-a55a-465d-8f59-0f20fba248e2",
+              "worker_id": "async-0"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "right": {
+            "action_id": "295646f6-e597-447c-b409-4587a2f67b74",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"y\":3}}",
+              "session": "62805250-0bf5-45ee-953b-2d43357961c9",
+              "token": "442f37d0-0b50-430f-8b78-8f31bbe2e983",
+              "worker_id": "async-1"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "sum": {
+            "action_id": "8f5c300d-7a44-4afa-acbf-04af00a57ed5",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"result\":5}}",
+              "session": "62805250-0bf5-45ee-953b-2d43357961c9",
+              "token": "024e2521-6f7a-45a4-a44a-0f91c046a8a8",
+              "worker_id": "async-1"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            },
+            "status": "SUCCEEDED"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "backend": "process",
+      "workers": [
+        {
+          "worker_id": "process-0",
+          "completed": 1
+        },
+        {
+          "worker_id": "process-1",
+          "completed": 2
+        }
+      ],
+      "state": {
+        "result": 5,
+        "x": 2,
+        "y": 3
+      },
+      "events": [
+        {
+          "sequence": 8,
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "namespace": "production",
+          "nodes": [
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            }
+          ],
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 0,
+          "time": 1797417095.2546558,
+          "type": "run_submitted"
+        },
+        {
+          "sequence": 9,
+          "action_id": "45a5456a-3c98-4a57-acef-0ff3d7cc4d8d",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "9e74b7cb-41b8-4e51-98d1-fa29efb72ae6",
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 0,
+          "task_id": "left",
+          "time": 1797417095.3502357,
+          "type": "task_started",
+          "worker_id": "process-1"
+        },
+        {
+          "sequence": 10,
+          "action_id": "f0aca19f-6942-4c13-8239-c6a208d7c917",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "f9de9c51-cb02-4df7-984c-a43066bbefcf",
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 0,
+          "task_id": "right",
+          "time": 1797417095.3526099,
+          "type": "task_started",
+          "worker_id": "process-0"
+        },
+        {
+          "sequence": 11,
+          "action_id": "45a5456a-3c98-4a57-acef-0ff3d7cc4d8d",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "9e74b7cb-41b8-4e51-98d1-fa29efb72ae6",
+          "outputs": {
+            "x": 2
+          },
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 1,
+          "status": "SUCCEEDED",
+          "task_id": "left",
+          "time": 1797417095.5046709,
+          "type": "task_finished",
+          "worker_id": "process-1"
+        },
+        {
+          "sequence": 12,
+          "action_id": "f0aca19f-6942-4c13-8239-c6a208d7c917",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "f9de9c51-cb02-4df7-984c-a43066bbefcf",
+          "outputs": {
+            "y": 3
+          },
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 2,
+          "status": "SUCCEEDED",
+          "task_id": "right",
+          "time": 1797417095.5098686,
+          "type": "task_finished",
+          "worker_id": "process-0"
+        },
+        {
+          "sequence": 13,
+          "action_id": "f2178914-bdb7-490f-8aa8-daa0ab762452",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "6dca4505-125c-4c94-8b0e-091334d12136",
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 2,
+          "task_id": "sum",
+          "time": 1797417095.5114028,
+          "type": "task_started",
+          "worker_id": "process-1"
+        },
+        {
+          "sequence": 14,
+          "action_id": "f2178914-bdb7-490f-8aa8-daa0ab762452",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "6dca4505-125c-4c94-8b0e-091334d12136",
+          "outputs": {
+            "result": 5
+          },
+          "policy_version": 0,
+          "run_id": "76671173-b948-4e02-b34a-49ba52547b5e",
+          "state_version": 3,
+          "status": "SUCCEEDED",
+          "task_id": "sum",
+          "time": 1797417095.5153491,
+          "type": "task_finished",
+          "worker_id": "process-1"
+        }
+      ],
+      "run": {
+        "id": "76671173-b948-4e02-b34a-49ba52547b5e",
+        "key_versions": {
+          "result": 0,
+          "x": 0,
+          "y": 0
+        },
+        "metadata": {
+          "causal_graph": {
+            "edges": [
+              {
+                "source": "x",
+                "status": "ASSUMED",
+                "target": "result"
+              },
+              {
+                "source": "y",
+                "status": "ASSUMED",
+                "target": "result"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "x"
+              },
+              {
+                "id": "y"
+              },
+              {
+                "id": "result"
+              }
+            ]
+          },
+          "causal_variable_id": "result",
+          "policy_version": 0,
+          "title": "process backend"
+        },
+        "namespace": "production",
+        "state": {
+          "result": 5,
+          "x": 2,
+          "y": 3
+        },
+        "state_version": 3,
+        "tasks": {
+          "left": {
+            "action_id": "45a5456a-3c98-4a57-acef-0ff3d7cc4d8d",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"x\":2}}",
+              "session": "3e5dafea-cb92-43de-9bdd-a3a5cdac6168",
+              "token": "9e74b7cb-41b8-4e51-98d1-fa29efb72ae6",
+              "worker_id": "process-1"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "right": {
+            "action_id": "f0aca19f-6942-4c13-8239-c6a208d7c917",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"y\":3}}",
+              "session": "f37932d8-c44f-4a7d-9c3c-97604f442d93",
+              "token": "f9de9c51-cb02-4df7-984c-a43066bbefcf",
+              "worker_id": "process-0"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "sum": {
+            "action_id": "f2178914-bdb7-490f-8aa8-daa0ab762452",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"result\":5}}",
+              "session": "3e5dafea-cb92-43de-9bdd-a3a5cdac6168",
+              "token": "6dca4505-125c-4c94-8b0e-091334d12136",
+              "worker_id": "process-1"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            },
+            "status": "SUCCEEDED"
+          }
+        },
+        "version": 1
+      }
+    },
+    {
+      "backend": "ray",
+      "workers": [
+        {
+          "worker_id": "ray-0",
+          "completed": 2
+        },
+        {
+          "worker_id": "ray-1",
+          "completed": 1
+        }
+      ],
+      "state": {
+        "result": 5,
+        "x": 2,
+        "y": 3
+      },
+      "events": [
+        {
+          "sequence": 15,
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "namespace": "production",
+          "nodes": [
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            }
+          ],
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 0,
+          "time": 1797417096.5546021,
+          "type": "run_submitted"
+        },
+        {
+          "sequence": 16,
+          "action_id": "7100c230-e3e1-4d78-bde8-27a7c01bec6d",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "40f3a010-239a-46cf-8595-757e6f579b19",
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 0,
+          "task_id": "left",
+          "time": 1797417099.5174482,
+          "type": "task_started",
+          "worker_id": "ray-1"
+        },
+        {
+          "sequence": 17,
+          "action_id": "a37c8701-c686-4f7c-b7e6-aeca5eb22683",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "7caedcc0-873f-4545-bcb7-1691a34ef45c",
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 0,
+          "task_id": "right",
+          "time": 1797417099.5236251,
+          "type": "task_started",
+          "worker_id": "ray-0"
+        },
+        {
+          "sequence": 18,
+          "action_id": "7100c230-e3e1-4d78-bde8-27a7c01bec6d",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "40f3a010-239a-46cf-8595-757e6f579b19",
+          "outputs": {
+            "x": 2
+          },
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 1,
+          "status": "SUCCEEDED",
+          "task_id": "left",
+          "time": 1797417099.672266,
+          "type": "task_finished",
+          "worker_id": "ray-1"
+        },
+        {
+          "sequence": 19,
+          "action_id": "a37c8701-c686-4f7c-b7e6-aeca5eb22683",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "7caedcc0-873f-4545-bcb7-1691a34ef45c",
+          "outputs": {
+            "y": 3
+          },
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 2,
+          "status": "SUCCEEDED",
+          "task_id": "right",
+          "time": 1797417099.678011,
+          "type": "task_finished",
+          "worker_id": "ray-0"
+        },
+        {
+          "sequence": 20,
+          "action_id": "22e1b960-fcae-46bd-af46-98f4653e24c8",
+          "causal_variable_id": "result",
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "b0af5e56-fd3c-484e-95b8-26b6cbf16d3c",
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 2,
+          "task_id": "sum",
+          "time": 1797417099.6817849,
+          "type": "task_started",
+          "worker_id": "ray-0"
+        },
+        {
+          "sequence": 21,
+          "action_id": "22e1b960-fcae-46bd-af46-98f4653e24c8",
+          "causal_variable_id": "result",
+          "error": null,
+          "experiment_id": null,
+          "graph_version": 1,
+          "lease_token": "b0af5e56-fd3c-484e-95b8-26b6cbf16d3c",
+          "outputs": {
+            "result": 5
+          },
+          "policy_version": 0,
+          "run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+          "state_version": 3,
+          "status": "SUCCEEDED",
+          "task_id": "sum",
+          "time": 1797417099.6844122,
+          "type": "task_finished",
+          "worker_id": "ray-0"
+        }
+      ],
+      "run": {
+        "id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+        "key_versions": {
+          "result": 0,
+          "x": 0,
+          "y": 0
+        },
+        "metadata": {
+          "causal_graph": {
+            "edges": [
+              {
+                "source": "x",
+                "status": "ASSUMED",
+                "target": "result"
+              },
+              {
+                "source": "y",
+                "status": "ASSUMED",
+                "target": "result"
+              }
+            ],
+            "nodes": [
+              {
+                "id": "x"
+              },
+              {
+                "id": "y"
+              },
+              {
+                "id": "result"
+              }
+            ]
+          },
+          "causal_variable_id": "result",
+          "policy_version": 0,
+          "title": "ray backend"
+        },
+        "namespace": "production",
+        "state": {
+          "result": 5,
+          "x": 2,
+          "y": 3
+        },
+        "state_version": 3,
+        "tasks": {
+          "left": {
+            "action_id": "7100c230-e3e1-4d78-bde8-27a7c01bec6d",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"x\":2}}",
+              "session": "f949b813-aa32-484f-bc12-3a635bff5129",
+              "token": "40f3a010-239a-46cf-8595-757e6f579b19",
+              "worker_id": "ray-1"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 2
+              },
+              "id": "left",
+              "writes": [
+                "x"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "right": {
+            "action_id": "a37c8701-c686-4f7c-b7e6-aeca5eb22683",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"y\":3}}",
+              "session": "e19b3c2d-ef15-4c78-94de-b2904ba2ef52",
+              "token": "7caedcc0-873f-4545-bcb7-1691a34ef45c",
+              "worker_id": "ray-0"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "sleep",
+              "args": {
+                "seconds": 0.15,
+                "value": 3
+              },
+              "id": "right",
+              "writes": [
+                "y"
+              ]
+            },
+            "status": "SUCCEEDED"
+          },
+          "sum": {
+            "action_id": "22e1b960-fcae-46bd-af46-98f4653e24c8",
+            "attempts": 1,
+            "completion": {
+              "payload": "{\"error\":null,\"outputs\":{\"result\":5}}",
+              "session": "e19b3c2d-ef15-4c78-94de-b2904ba2ef52",
+              "token": "b0af5e56-fd3c-484e-95b8-26b6cbf16d3c",
+              "worker_id": "ray-0"
+            },
+            "generation": 1,
+            "lease": null,
+            "spec": {
+              "action": "add",
+              "dependencies": [
+                "left",
+                "right"
+              ],
+              "id": "sum",
+              "reads": [
+                "x",
+                "y"
+              ],
+              "writes": [
+                "result"
+              ]
+            },
+            "status": "SUCCEEDED"
+          }
+        },
+        "version": 1
+      }
+    }
+  ],
+  "experiment": {
+    "id": "d15ec10a-b267-4b52-a750-770ab4cebafe",
+    "key_versions": {
+      "result": 0,
+      "x": 0,
+      "y": 0
+    },
+    "metadata": {
+      "baseline_run_id": "fb6052d6-5ee6-4d96-b759-bb6a0c93de33",
+      "intervention_id": "increase-left"
+    },
+    "namespace": "experiment",
+    "state": {
+      "result": 7,
+      "x": 4,
+      "y": 3
+    },
+    "state_version": 3,
+    "tasks": {
+      "left": {
+        "action_id": "e0251c72-7f18-4a0d-a101-756398ce2c94",
+        "attempts": 1,
+        "completion": {
+          "payload": "{\"error\":null,\"outputs\":{\"x\":4}}",
+          "session": "2c1d7e36-666f-434f-b065-a8d585d379d4",
+          "token": "4c0641a3-00ce-4978-b3b5-e54c36dd45b4",
+          "worker_id": "process-0"
+        },
+        "generation": 1,
+        "lease": null,
+        "spec": {
+          "action": "sleep",
+          "args": {
+            "seconds": 0.15,
+            "value": 4
+          },
+          "id": "left",
+          "writes": [
+            "x"
+          ]
+        },
+        "status": "SUCCEEDED"
+      },
+      "right": {
+        "action_id": "a0cc1294-1fb8-4b78-a5f8-c49bf3a008c0",
+        "attempts": 1,
+        "completion": {
+          "payload": "{\"error\":null,\"outputs\":{\"y\":3}}",
+          "session": "2c1d7e36-666f-434f-b065-a8d585d379d4",
+          "token": "b9749ae5-93e2-4f4e-bf9a-8465224236b3",
+          "worker_id": "process-0"
+        },
+        "generation": 1,
+        "lease": null,
+        "spec": {
+          "action": "sleep",
+          "args": {
+            "seconds": 0.15,
+            "value": 3
+          },
+          "id": "right",
+          "writes": [
+            "y"
+          ]
+        },
+        "status": "SUCCEEDED"
+      },
+      "sum": {
+        "action_id": "1f26682e-ae58-4c7e-8b3a-3d26741b2ea7",
+        "attempts": 1,
+        "completion": {
+          "payload": "{\"error\":null,\"outputs\":{\"result\":7}}",
+          "session": "2c1d7e36-666f-434f-b065-a8d585d379d4",
+          "token": "5d4f027a-e857-4610-ac43-32fad89753c7",
+          "worker_id": "process-0"
+        },
+        "generation": 1,
+        "lease": null,
+        "spec": {
+          "action": "add",
+          "dependencies": [
+            "left",
+            "right"
+          ],
+          "id": "sum",
+          "reads": [
+            "x",
+            "y"
+          ],
+          "writes": [
+            "result"
+          ]
+        },
+        "status": "SUCCEEDED"
+      }
+    },
+    "version": 1
+  },
+  "baseline_preserved": {
+    "result": 5,
+    "x": 2,
+    "y": 3
+  },
+  "persistent_memory_retrieved": 1,
+  "memory_history": [
+    {
+      "context": {},
+      "initial_state": {
+        "dependency": 2,
+        "compiler": 1,
+        "cache": false,
+        "noise": 0.8444218515250481
+      },
+      "action": {
+        "dependency": 1
+      },
+      "observed_outcome": {
+        "build_ok": true
+      },
+      "candidate_causal_mechanism": "dependency compatibility",
+      "intervention_evidence": [
+        {
+          "intervention": {
+            "dependency": 1
+          },
+          "baseline": false,
+          "outcomes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "environment_version": "delivery-v1",
+          "snapshot": {
+            "dependency": 2,
+            "compiler": 1,
+            "cache": false,
+            "noise": 0.8444218515250481
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "kind": "sandbox_intervention",
+          "model_version": "deterministic-v1",
+          "prompt_version": "none",
+          "reproducible": true
+        }
+      ],
+      "counterfactual_estimate": {},
+      "confidence": 0.9,
+      "applicability_conditions": {
+        "compiler": 1
+      },
+      "environment_version": "delivery-v1",
+      "model_version": "deterministic-v1",
+      "verification_status": "CANDIDATE",
+      "version": 1,
+      "history": [
+        "CANDIDATE"
+      ],
+      "id": "4df58ef1-312c-48cf-aac6-16107c309e4c",
+      "category": "causal"
+    },
+    {
+      "context": {},
+      "initial_state": {
+        "dependency": 2,
+        "compiler": 1,
+        "cache": false,
+        "noise": 0.8444218515250481
+      },
+      "action": {
+        "dependency": 1
+      },
+      "observed_outcome": {
+        "build_ok": true
+      },
+      "candidate_causal_mechanism": "dependency compatibility",
+      "intervention_evidence": [
+        {
+          "intervention": {
+            "dependency": 1
+          },
+          "baseline": false,
+          "outcomes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "environment_version": "delivery-v1",
+          "snapshot": {
+            "dependency": 2,
+            "compiler": 1,
+            "cache": false,
+            "noise": 0.8444218515250481
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "kind": "sandbox_intervention",
+          "model_version": "deterministic-v1",
+          "prompt_version": "none",
+          "reproducible": true
+        }
+      ],
+      "counterfactual_estimate": {},
+      "confidence": 0.9,
+      "applicability_conditions": {
+        "compiler": 1
+      },
+      "environment_version": "delivery-v1",
+      "model_version": "deterministic-v1",
+      "verification_status": "EXPERIMENTALLY_SUPPORTED",
+      "version": 2,
+      "history": [
+        "CANDIDATE",
+        "EXPERIMENTALLY_SUPPORTED"
+      ],
+      "id": "4df58ef1-312c-48cf-aac6-16107c309e4c",
+      "category": "causal"
+    },
+    {
+      "context": {},
+      "initial_state": {
+        "dependency": 2,
+        "compiler": 1,
+        "cache": false,
+        "noise": 0.8444218515250481
+      },
+      "action": {
+        "dependency": 1
+      },
+      "observed_outcome": {
+        "build_ok": true
+      },
+      "candidate_causal_mechanism": "dependency compatibility",
+      "intervention_evidence": [
+        {
+          "intervention": {
+            "dependency": 1
+          },
+          "baseline": false,
+          "outcomes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "environment_version": "delivery-v1",
+          "snapshot": {
+            "dependency": 2,
+            "compiler": 1,
+            "cache": false,
+            "noise": 0.8444218515250481
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "kind": "sandbox_intervention",
+          "model_version": "deterministic-v1",
+          "prompt_version": "none",
+          "reproducible": true
+        }
+      ],
+      "counterfactual_estimate": {},
+      "confidence": 0.9,
+      "applicability_conditions": {
+        "compiler": 1
+      },
+      "environment_version": "delivery-v1",
+      "model_version": "deterministic-v1",
+      "verification_status": "VALIDATED",
+      "version": 3,
+      "history": [
+        "CANDIDATE",
+        "EXPERIMENTALLY_SUPPORTED",
+        "VALIDATED"
+      ],
+      "id": "4df58ef1-312c-48cf-aac6-16107c309e4c",
+      "category": "causal"
+    },
+    {
+      "context": {},
+      "initial_state": {
+        "dependency": 2,
+        "compiler": 1,
+        "cache": false,
+        "noise": 0.8444218515250481
+      },
+      "action": {
+        "dependency": 1
+      },
+      "observed_outcome": {
+        "build_ok": true
+      },
+      "candidate_causal_mechanism": "dependency compatibility",
+      "intervention_evidence": [
+        {
+          "intervention": {
+            "dependency": 1
+          },
+          "baseline": false,
+          "outcomes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "environment_version": "delivery-v1",
+          "snapshot": {
+            "dependency": 2,
+            "compiler": 1,
+            "cache": false,
+            "noise": 0.8444218515250481
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "kind": "sandbox_intervention",
+          "model_version": "deterministic-v1",
+          "prompt_version": "none",
+          "reproducible": true
+        }
+      ],
+      "counterfactual_estimate": {},
+      "confidence": 0.9,
+      "applicability_conditions": {
+        "compiler": 1
+      },
+      "environment_version": "delivery-v1",
+      "model_version": "deterministic-v1",
+      "verification_status": "ACTIVE",
+      "version": 4,
+      "history": [
+        "CANDIDATE",
+        "EXPERIMENTALLY_SUPPORTED",
+        "VALIDATED",
+        "ACTIVE"
+      ],
+      "id": "4df58ef1-312c-48cf-aac6-16107c309e4c",
+      "category": "causal"
+    }
+  ],
+  "tracing": "OpenTelemetry SDK JSONL; OTLP/HTTP collector checked in integration tests"
+}

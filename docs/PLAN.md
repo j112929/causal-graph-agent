@@ -12,8 +12,8 @@ library asyncio, dataclasses, SQLite and unittest to keep the experiment offline
 | M3: causal research (complete) | M1 | distributions over exogenous variables, abduction with ambiguous evidence, confounding benchmarks, calibrated uncertainty |
 | M4: comparative evaluation (complete) | M2/M3 | seven implemented baselines, four environments, held-out partitions, repeated-seed uncertainty and ablations |
 | M5: bounded policy evolution (complete) | M4 | independent evaluators and authenticated approval service; monitoring and regression-triggered rollback |
-| M6: service and observability | M2 | API, graph visualization, OpenTelemetry export, persistent memory lifecycle |
-| M7: distributed backends | validated M4 local semantics | leases, stale-worker rejection, isolation, backpressure and Ray adapter |
+| M6: service and observability (complete) | M2 | API, graph visualization, OpenTelemetry export, persistent memory lifecycle |
+| M7: distributed backends (complete) | validated M4 local semantics | leases, stale-worker rejection, isolation, backpressure and Ray adapter |
 
 M1 includes a synchronous manually specified deterministic SCM, isolated in-memory
 sandbox branches, trace replay, async DAG execution, versioned atomic invalidation,
@@ -36,3 +36,8 @@ B/D use infrastructure simulations and C executes generated Python fixtures.
 M5 provides an independent signed evaluator, loopback authenticated approval
 service, durable policy registry, monitoring and automatic rollback. Remote
 identity provisioning and TLS remain deployment-owner responsibilities.
+
+M6/M7 acceptance: [M6-M7.md](M6-M7.md). The distributed backend uses a single
+durable SQLite coordinator, real process/Ray workers, fenced at-least-once execution
+and scheduling/state isolation. HA consensus and hard OS sandbox limits are
+deployment infrastructure, not properties inferred from local integration tests.

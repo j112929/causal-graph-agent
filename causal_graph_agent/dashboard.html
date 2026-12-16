@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CausalGraphAgent</title>
+<style>body{font:16px system-ui;background:#101923;color:#e5edf6;margin:2rem}input,select,button{font:inherit;padding:.5rem;margin:.2rem;background:#203247;color:inherit;border:1px solid #70869d}svg{width:100%;min-height:250px;background:#172534}pre{white-space:pre-wrap;overflow-wrap:anywhere}section{max-width:1200px;margin:auto}.error{color:#ff9999}text{fill:white;font:12px system-ui}</style>
+<section><h1>CausalGraphAgent</h1><p>Inspect task execution, causal assumptions, experiments, memory provenance and policy history.</p>
+<label>API credential <input id="token" type="password" autocomplete="off"></label><button onclick="load()">Connect</button>
+<label>Run <select id="runs" onchange="show()"></select></label><label>View <select id="view" onchange="show()"><option value="graph">Task graph</option><option value="causal">Causal graph</option><option value="timeline">Execution timeline</option><option value="patches">Graph patches</option><option value="experiments">Experiment comparison</option><option value="memory">Memory provenance</option><option value="policies">Policy history</option></select></label>
+<p id="status" aria-live="polite"></p><svg id="diagram" role="img" aria-label="Graph visualization"></svg><pre id="details"></pre></section>
+<script>
+const $=id=>document.getElementById(id);async function api(path){let r=await fetch('/api/'+path,{headers:{Authorization:'Bearer '+$('token').value}});let j=await r.json();if(!r.ok)throw Error(j.error);return j}
+async function load(){try{let runs=await api('runs');$('runs').replaceChildren(...runs.map(r=>new Option(r.metadata.title||r.id,r.id)));await show()}catch(e){$('status').textContent=e.message}}
+function graph(nodes,edges){
+ let svg=$('diagram');svg.replaceChildren();
+ let levels=new Map(nodes.map(n=>[n.id,0]));
+ for(let round=0;round<nodes.length;round++){let changed=false;for(let e of edges){if(levels.has(e.source)&&levels.has(e.target)){let next=Math.min(nodes.length-1,levels.get(e.source)+1);if(next>levels.get(e.target)){levels.set(e.target,next);changed=true}}}if(!changed)break}
+ let groups=new Map();for(let n of nodes){let level=levels.get(n.id);if(!groups.has(level))groups.set(level,[]);groups.get(level).push(n)}
+ let maxRows=Math.max(1,...Array.from(groups.values()).map(g=>g.length)),maxLevel=Math.max(0,...levels.values());
+ svg.setAttribute('viewBox','0 0 '+Math.max(460,(maxLevel+1)*240)+' '+Math.max(220,maxRows*100+40));
+ let pos=new Map();for(let[level,group]of groups)group.forEach((n,i)=>pos.set(n.id,[110+level*240,50+(i+(maxRows-group.length)/2)*100]));
+ function element(tag,attrs,parent=svg){let e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let[k,v]of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e}
+ let defs=element('defs',{}),marker=element('marker',{id:'arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},defs);element('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#9bbedd'},marker);
+ for(let e of edges){let a=pos.get(e.source),b=pos.get(e.target);if(a&&b){let x=a[0]+85,tx=b[0]-90,m=(x+tx)/2;element('path',{d:`M ${x} ${a[1]} C ${m} ${a[1]}, ${m} ${b[1]}, ${tx} ${b[1]}`,stroke:'#9bbedd','stroke-width':2,fill:'none','marker-end':'url(#arrow)'})}}
+ for(let n of nodes){let[x,y]=pos.get(n.id);element('rect',{x:x-85,y:y-22,width:170,height:44,rx:8,fill:n.status==='SUCCEEDED'?'#246b56':n.status==='FAILED'?'#853e48':'#334e70'});let t=element('text',{x,y:y+4,'text-anchor':'middle'});t.textContent=n.id+' '+(n.status||n.evidence_status||'')}
+}
+async function show(){try{let view=$('view').value,id=$('runs').value;let result=await api(view==='memory'||view==='policies'?view:'runs/'+id+'/'+view);$('details').textContent=JSON.stringify(result,null,2);$('diagram').replaceChildren();if(view==='graph'){let nodes=Object.entries(result.tasks).map(([id,t])=>({id,status:t.status}));let edges=Object.entries(result.tasks).flatMap(([id,t])=>(t.spec.dependencies||[]).map(d=>({source:d,target:id})));graph(nodes,edges)}if(view==='causal')graph(result.nodes||[],result.edges||[]);$('status').textContent='Loaded '+view}catch(e){$('status').textContent=e.message}}
+</script></html>

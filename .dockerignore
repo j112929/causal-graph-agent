@@ -8,3 +8,6 @@ results
 **/*.key
 **/*.token
 **/*.sqlite*
+
+.venv
+.agent-service

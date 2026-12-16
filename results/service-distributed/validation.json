@@ -1,0 +1,22 @@
+{
+  "code_digest": "85dbaa1122c3d269f5e91c36b5910cbb9bc843124c63b6dc7f038c2c9517a14e",
+  "host_tests": {
+    "count": 66,
+    "seconds": 22.505,
+    "result": "OK",
+    "ray_included": true
+  },
+  "browser": "Seven views, producer/reader DAG geometry, desktop and mobile passed",
+  "backends_executed": [
+    "async",
+    "process",
+    "ray"
+  ],
+  "docker_build": "Succeeded with Ray extra; Dockerfile runs the full suite during build; Cloud CA mounted only as a build secret",
+  "docker_post_resume_run": {
+    "result": "BLOCKED",
+    "error": "Error response from daemon: invalid argument",
+    "stage": "before application entrypoint"
+  },
+  "scope": "Single durable coordinator; scheduling/state isolation and fenced at-least-once execution. No HA or hard OS resource isolation claim."
+}

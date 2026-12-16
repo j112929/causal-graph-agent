@@ -4,10 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "causal-graph-agent"
-version = "0.5.0"
+version = "0.7.0"
 description = "Offline research prototype for controlled causal replanning"
 requires-python = ">=3.11"
-dependencies = ["cryptography>=44,<51"]
+dependencies = ["cryptography>=44,<51", "opentelemetry-sdk>=1.30,<2", "opentelemetry-exporter-otlp-proto-http>=1.30,<2"]
+
+[project.optional-dependencies]
+ray = ["ray>=2.40,<3"]
 
 [tool.setuptools.packages.find]
 include = ["causal_graph_agent*"]
+
+[tool.setuptools.package-data]
+causal_graph_agent = ["dashboard.html"]
